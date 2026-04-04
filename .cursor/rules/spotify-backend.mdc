@@ -1,0 +1,22 @@
+---
+description: Spotify Web API token flow for backend (client credentials + user OAuth)
+globs: "backend/**/*.js"
+alwaysApply: false
+---
+
+# Spotify backend tokens
+
+- **Never** hardcode `client_id` or `client_secret` in source; use `process.env` / `.env` / deployment secrets only.
+- **Client credentials** (app-only token — no user context):
+
+```bash
+curl -X POST "https://accounts.spotify.com/api/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "grant_type=client_credentials&client_id=$SPOTIFY_CLIENT_ID&client_secret=$SPOTIFY_CLIENT_SECRET"
+```
+
+Use this flow in code via `getClientCredentialsAccessToken()` in `backend/spotify.js` (already implemented). This token **cannot** call `/v1/me`, `/v1/me/player`, `/v1/me/player/devices`, or control the user’s playback.
+
+- **User playback + `/v1/me`**: require **Authorization Code** + `refresh_token` (`SPOTIFY_REFRESH_TOKEN`) or a short-lived user `SPOTIFY_ACCESS_TOKEN`.
+
+- **Token selection** (`apiAccessToken`): env user bearer → refresh_token (if set) → else client_credentials. Set `SPOTIFY_PREFER_CLIENT_CREDENTIALS=1` to skip refresh when both exist (rare; app-only testing).

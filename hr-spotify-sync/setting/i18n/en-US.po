@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "backendUrl"
+msgstr "Backend base URL (https://...)"
+
+msgid "appApiKey"
+msgstr "App API key (optional, Bearer)"
+
+msgid "userId"
+msgstr "User id sent with HR"

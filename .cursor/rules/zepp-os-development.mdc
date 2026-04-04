@@ -1,0 +1,12 @@
+---
+description: Zepp OS / Amazfit Bip 6 – always use zeppos-docs before code changes
+globs: "**/app.json,**/app.js,**/page/**/*.js,**/*.page.js,**/*.layout.js"
+alwaysApply: false
+---
+
+# Zepp OS development
+
+- **Source of truth**: Prefer content in `zeppos-docs/docs/` (this repo) over assumptions. Check the relevant doc file before implementing or changing Zepp OS app code.
+- **APIs**: Use only Zepp runtime modules (e.g. `@zos/ui`, `@zos/sensor`, `@zos/device`, `@zos/utils`). Do not use Node.js or browser APIs unless the docs say they are available.
+- **Amazfit Bip 6**: Square screen 390×450, designWidth 390, deviceSource 9765120/9765121/10158337, 2 physical keys, SecondaryWidget supported. See `reference/related-resources/device-list.mdx` and `ZEPP_OS_AMAZFIT_BIP6_GUIDE.md`.
+- **Structure**: Separate style (layout.js) and behavior (page.js); use `px()` and designWidth for adaptation. See `guides/architecture/folder-structure.mdx` and `guides/best-practice/multi-screen-adaption.mdx`.

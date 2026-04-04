@@ -1,0 +1,26 @@
+{
+  "name": "hr-spotify-sync",
+  "version": "0.1.0",
+  "description": "Amazfit Bip 6: send HR to backend for Spotify zone control (see docs/ARCHITECTURE_HR_SPOTIFY.md)",
+  "main": "app.js",
+  "_moduleAliases": {
+    "zeppos-app-utils": "./node_modules/@zeppos/zeus-cli/private-modules/zeppos-app-utils"
+  },
+  "scripts": {
+    "dev": "zeus dev",
+    "build": "zeus build",
+    "preview": "zeus preview",
+    "login": "zeus login",
+    "status": "zeus status",
+    "zeus": "zeus"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@zeppos/device-types": "^3.0.0",
+    "@zeppos/zeus-cli": "^1.8.0"
+  },
+  "dependencies": {
+    "@zeppos/zml": "^0.0.38"
+  }
+}
